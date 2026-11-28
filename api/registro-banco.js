@@ -16,10 +16,11 @@ export default async function handler(req, res) {
 
         const tabelaDestino = tipo === 'pre-matricula' ? 'prematriculas' : 'matriculas';
 
-        // Usa 'upsert' para atualizar se já existir, evitando o erro 23505 (duplicata)
+        // Alterado de upsert para insert
+        // Isso garante que ele crie uma nova linha no histórico, sem depender da constraint UNIQUE
         const { data, error } = await supabase
             .from(tabelaDestino)
-            .upsert({
+            .insert({
                 nome,
                 data_nascimento,
                 celular,
@@ -29,8 +30,6 @@ export default async function handler(req, res) {
                 preco,
                 pagamento,
                 tipo
-            }, {
-                onConflict: 'nome,celular' // Avisa o Supabase para usar o índice único que criamos
             });
 
         if (error) {
