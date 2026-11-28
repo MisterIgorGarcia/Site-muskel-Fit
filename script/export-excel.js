@@ -1,7 +1,6 @@
 // script/export-excel.js
 
 async function exportarExcel() {
-    // Verifica se há dados (usando a variável global de paginação)
     if (typeof paginacao !== 'undefined' && paginacao.matriculas.total === 0 && paginacao.prematriculas.total === 0 && paginacao.alunos.total === 0) {
         return alert('Não há dados cadastrados para exportar.');
     }
@@ -14,7 +13,6 @@ async function exportarExcel() {
 
         const dados = await buscarTodosOsDados();
         
-        // Junta as 3 tabelas (garante que alunos exista usando || [])
         const todos = [
             ...dados.matriculas, 
             ...dados.prematriculas, 
@@ -25,13 +23,35 @@ async function exportarExcel() {
             return alert('Não há dados para exportar.');
         }
 
-        const dadosFormatados = todos.map(item => {
-            // Lógica para identificar o Tipo corretamente
+        // FILTRO ANTI-DUPLICATA: Remove duplicados mantendo o registro mais completo/recente
+        const prioridadeTipo = { 'matricula-aluno': 3, 'aluno': 3, 'matricula': 2, 'pre-matricula': 1 };
+        
+        todos.sort((a, b) => {
+            const dataA = new Date(a.created_at).getTime();
+            const dataB = new Date(b.created_at).getTime();
+            if (dataA !== dataB) return dataB - dataA;
+            return (prioridadeTipo[b.tipo] || 0) - (prioridadeTipo[a.tipo] || 0);
+        });
+
+        const dadosUnicos = [];
+        const assinaturas = new Set();
+
+        for (const item of todos) {
+            const nomeLimpo = item.nome?.trim().toLowerCase() || '';
+            const telLimpo = item.celular?.replace(/\D/g, '') || '';
+            const chave = `${nomeLimpo}_${telLimpo}`;
+
+            if (!assinaturas.has(chave)) {
+                assinaturas.add(chave);
+                dadosUnicos.push(item);
+            }
+        }
+
+        const dadosFormatados = dadosUnicos.map(item => {
             let tipoExibicao = 'Matrícula';
             if (item.tipo === 'pre-matricula') tipoExibicao = 'Pré-Matrícula';
             else if (item.tipo === 'matricula-aluno' || item.tipo === 'aluno') tipoExibicao = 'Aluno Cadastrado';
 
-            // Lógica para formatar o Endereço e Dependentes (se existirem)
             const end = item.rua ? `${item.rua}, ${item.numero_casa || 'S/N'} - ${item.bairro}` : '';
             const deps = Array.isArray(item.dependentes) && item.dependentes.length > 0 
                          ? item.dependentes.map(d => d.nome).join(', ') 
@@ -47,8 +67,8 @@ async function exportarExcel() {
                 Plano: item.plano, 
                 Valor: item.preco || '',
                 Pagamento: item.pagamento || '',
-                Endereço: end,          // NOVO
-                Dependentes: deps       // NOVO
+                Endereço: end,
+                Dependentes: deps
             };
         }).sort((a, b) => {
             const [dA, mA, aA] = a.Data.split('/'); 

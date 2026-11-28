@@ -24,7 +24,31 @@ async function exportarCSV() {
             return alert('Não há dados para exportar.');
         }
 
-        const dadosFormatados = todos.map(item => {
+        // FILTRO ANTI-DUPLICATA: Remove duplicados mantendo o registro mais completo/recente
+        const prioridadeTipo = { 'matricula-aluno': 3, 'aluno': 3, 'matricula': 2, 'pre-matricula': 1 };
+        
+        todos.sort((a, b) => {
+            const dataA = new Date(a.created_at).getTime();
+            const dataB = new Date(b.created_at).getTime();
+            if (dataA !== dataB) return dataB - dataA; // Mais recente primeiro
+            return (prioridadeTipo[b.tipo] || 0) - (prioridadeTipo[a.tipo] || 0); // Aluno Cadastrado tem prioridade
+        });
+
+        const dadosUnicos = [];
+        const assinaturas = new Set();
+
+        for (const item of todos) {
+            const nomeLimpo = item.nome?.trim().toLowerCase() || '';
+            const telLimpo = item.celular?.replace(/\D/g, '') || '';
+            const chave = `${nomeLimpo}_${telLimpo}`;
+
+            if (!assinaturas.has(chave)) {
+                assinaturas.add(chave);
+                dadosUnicos.push(item);
+            }
+        }
+
+        const dadosFormatados = dadosUnicos.map(item => {
             let tipoExibicao = 'Matrícula';
             if (item.tipo === 'pre-matricula') tipoExibicao = 'Pré-Matrícula';
             else if (item.tipo === 'matricula-aluno' || item.tipo === 'aluno') tipoExibicao = 'Aluno Cadastrado';

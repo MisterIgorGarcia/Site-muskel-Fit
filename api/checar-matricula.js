@@ -6,6 +6,15 @@ const supabase = createClient(
     process.env.SUPABASE_SECRET_KEY
 );
 
+// Função para formatar o celular igual à trigger do banco (XX) XXXXX-XXXX
+function formatarCelular(celular) {
+    if (!celular) return '';
+    const num = String(celular).replace(/\D/g, '');
+    if (num.length === 11) return `(${num.slice(0,2)}) ${num.slice(2,7)}-${num.slice(7)}`;
+    if (num.length === 10) return `(${num.slice(0,2)}) ${num.slice(2,6)}-${num.slice(6)}`;
+    return celular;
+}
+
 export default async function handler(req, res) {
     if (req.method !== 'POST') {
         return res.status(405).json({ erro: 'Método não permitido' });
@@ -18,61 +27,60 @@ export default async function handler(req, res) {
 
     try {
         const nomeLimpo = nome.trim();
+        const celularLimpo = formatarCelular(celular);
 
         // =========================================================
-        // 1ª REGRA: BUSCA EXATA (Case-Insensitive com ilike)
-        // Isso faz "joao silva", "JOAO SILVA" e "Joao Silva" 
-        // encontrarem o registro "João Silva" no banco.
+        // 1ª REGRA: BUSCA EXATA NAS 3 TABELAS
+        // Para evitar que o aluno pague a pré-matrícula duas vezes
         // =========================================================
-        let query = supabase.from('alunos_matriculados').select('nome, celular').ilike('nome', nomeLimpo);
+        const tabelas = ['alunos_matriculados', 'prematriculas', 'matriculas'];
         
-        // Se o usuário digitou o celular, usamos ele para refinar a busca e evitar homônimos
-        if (celular) {
-            // O seu banco formata o celular com trigger, então comparamos exatamente como chega.
-            query = query.eq('celular', celular.trim());
-        }
+        for (const tabela of tabelas) {
+            let query = supabase.from(tabela).select('nome, celular').ilike('nome', nomeLimpo);
+            
+            if (celularLimpo) {
+                query = query.eq('celular', celularLimpo);
+            }
 
-        const { data: matchExato, error: erroExato } = await query;
+            const { data: matchExato } = await query;
 
-        if (matchExato && matchExato.length > 0) {
-            // Se achou o nome exato (mesmo que com maiúsculas diferentes), libera o pagamento.
-            return res.status(200).json({
-                existe: true,
-                match_aproximado: false,
-                nome_sugerido: matchExato[0].nome // Devolve o nome formatado bonitinho
-            });
+            if (matchExato && matchExato.length > 0) {
+                return res.status(200).json({
+                    existe: true,
+                    match_aproximado: false,
+                    nome_sugerido: matchExato[0].nome
+                });
+            }
         }
 
         // =========================================================
         // 2ª REGRA: BUSCA APROXIMADA (A Mágica de Correção)
-        // Se não achou o nome exato, tenta achar pelo primeiro nome + final do celular.
         // =========================================================
-        if (celular) {
-            const numsCelular = celular.replace(/\D/g, '');
-            const finalCelular = numsCelular.slice(-4); // Pega os últimos 4 dígitos
+        if (celularLimpo) {
+            const numsCelular = celularLimpo.replace(/\D/g, '');
+            const finalCelular = numsCelular.slice(-4);
             const primeiroNome = nomeLimpo.split(' ')[0];
 
-            // Só tenta a mágica se o primeiro nome for válido e tivermos o final do tel
             if (primeiroNome.length >= 3 && finalCelular.length === 4) {
                 
-                // Busca qualquer um que comece com aquele primeiro nome (ignorando maiúsculas)
-                const { data: matchAprox } = await supabase
-                    .from('alunos_matriculados')
-                    .select('nome, celular')
-                    .ilike('nome', `${primeiroNome}%`);
+                for (const tabela of tabelas) {
+                    const { data: matchAprox } = await supabase
+                        .from(tabela)
+                        .select('nome, celular')
+                        .ilike('nome', `${primeiroNome}%`);
 
-                if (matchAprox && matchAprox.length > 0) {
-                    // Encontra qual desses tem o final do celular igual
-                    const encontrado = matchAprox.find(a => 
-                        a.celular.replace(/\D/g, '').endsWith(finalCelular)
-                    );
-                    
-                    if (encontrado) {
-                        return res.status(200).json({
-                            existe: true,
-                            match_aproximado: true, // Avisa o front que o nome não bateu 100%
-                            nome_sugerido: encontrado.nome // Dá a dica do nome correto
-                        });
+                    if (matchAprox && matchAprox.length > 0) {
+                        const encontrado = matchAprox.find(a => 
+                            a.celular && a.celular.replace(/\D/g, '').endsWith(finalCelular)
+                        );
+                        
+                        if (encontrado) {
+                            return res.status(200).json({
+                                existe: true,
+                                match_aproximado: true,
+                                nome_sugerido: encontrado.nome
+                            });
+                        }
                     }
                 }
             }
