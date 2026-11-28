@@ -6,7 +6,7 @@ const supabase = createClient(
     process.env.SUPABASE_SECRET_KEY
 );
 
-// Função para formatar o celular igual à trigger do banco (XX) XXXXX-XXXX
+// Função para formatar o celular igual à trigger do banco
 function formatarCelular(celular) {
     if (!celular) return '';
     const num = String(celular).replace(/\D/g, '');
@@ -30,19 +30,17 @@ export default async function handler(req, res) {
         const celularLimpo = formatarCelular(celular);
 
         // =========================================================
-        // 1ª REGRA: BUSCA EXATA NAS 3 TABELAS
-        // Para evitar que o aluno pague a pré-matrícula duas vezes
+        // 1ª REGRA: BUSCA EXATA APENAS PELO NOME
+        // (Se o nome já existe em qualquer tabela, bloqueia)
         // =========================================================
         const tabelas = ['alunos_matriculados', 'prematriculas', 'matriculas'];
         
         for (const tabela of tabelas) {
-            let query = supabase.from(tabela).select('nome, celular').ilike('nome', nomeLimpo);
-            
-            if (celularLimpo) {
-                query = query.eq('celular', celularLimpo);
-            }
-
-            const { data: matchExato } = await query;
+            const { data: matchExato } = await supabase
+                .from(tabela)
+                .select('nome, celular')
+                .ilike('nome', nomeLimpo)
+                .limit(1);
 
             if (matchExato && matchExato.length > 0) {
                 return res.status(200).json({
@@ -55,6 +53,7 @@ export default async function handler(req, res) {
 
         // =========================================================
         // 2ª REGRA: BUSCA APROXIMADA (A Mágica de Correção)
+        // Só roda se o nome exato NÃO foi encontrado.
         // =========================================================
         if (celularLimpo) {
             const numsCelular = celularLimpo.replace(/\D/g, '');
@@ -86,7 +85,7 @@ export default async function handler(req, res) {
             }
         }
 
-        // Se passou por tudo e não achou nada
+        // Se não achou por nome exato nem aproximado
         return res.status(200).json({ existe: false });
 
     } catch (error) {
