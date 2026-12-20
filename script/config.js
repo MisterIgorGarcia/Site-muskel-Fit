@@ -66,8 +66,8 @@ export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
 //
 // ⚠️ Importante: use sempre 2 dígitos para mês e dia (ex.: "05-01", "09-07").
 export const DATAS_PERSONALIZADAS = {
-    "12-24": { nome: "Véspera de Natal", abertura: 6, fechamento: 13 },
-    "12-31": { nome: "Véspera de Ano Novo", abertura: 6, fechamento: 13 }
+    "12-24": { nome: "Véspera de Natal", abertura: 5, fechamento: 13 },
+    "12-31": { nome: "Véspera de Ano Novo", abertura: 5, fechamento: 13 }
 
     // Exemplos para adicionar depois (basta descomentar ou criar novas linhas):
     // "06-12": { nome: "Aniversário de Cruzeiro", abertura: null, fechamento: null },
