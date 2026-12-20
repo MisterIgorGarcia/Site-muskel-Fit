@@ -2,24 +2,50 @@ import {
     HORARIOS,
     NOMES_DIAS,
     HORARIO_FERIADO_PADRAO,
-    HORARIOS_FERIADOS_CUSTOMIZADOS
-} from './config.js?v=5';
+    HORARIOS_FERIADOS_CUSTOMIZADOS,
+    DATAS_PERSONALIZADAS
+} from './config.js?v=6';
 
 const CACHE_FERIADOS = new Map();
 
-// Vésperas definidas no config.js -> data fixa no formato MM-DD
-const MAPA_VESPERAS = {
-    "Véspera de Natal": "12-24",
-    "Véspera de Ano Novo": "12-31"
-};
+// Função única para descobrir a regra de horário de um feriado/data especial
+export function obterRegraFeriado(feriado) {
+    if (!feriado) return HORARIO_FERIADO_PADRAO;
+
+    // Se a própria data personalizada já trouxe abertura/fechamento
+    if (feriado.abertura !== undefined || feriado.fechamento !== undefined) {
+        return {
+            abertura: feriado.abertura ?? null,
+            fechamento: feriado.fechamento ?? null
+        };
+    }
+
+    // Senão, procura pelo nome no painel de feriados
+    return HORARIOS_FERIADOS_CUSTOMIZADOS[feriado.name] || HORARIO_FERIADO_PADRAO;
+}
 
 function gerarFeriadosCustomizados(ano) {
     const lista = [];
-    for (const [nome, mmdd] of Object.entries(MAPA_VESPERAS)) {
-        if (HORARIOS_FERIADOS_CUSTOMIZADOS[nome]) {
-            lista.push({ date: `${ano}-${mmdd}`, name: nome });
+
+    for (const [mmdd, valor] of Object.entries(DATAS_PERSONALIZADAS)) {
+        if (!valor) continue;
+
+        if (typeof valor === 'string') {
+            lista.push({
+                date: `${ano}-${mmdd}`,
+                name: valor
+            });
+        } else if (typeof valor === 'object') {
+            const item = {
+                date: `${ano}-${mmdd}`,
+                name: valor.nome || valor.name || 'Data Especial'
+            };
+            if (valor.abertura !== undefined) item.abertura = valor.abertura;
+            if (valor.fechamento !== undefined) item.fechamento = valor.fechamento;
+            lista.push(item);
         }
     }
+
     return lista;
 }
 
@@ -39,7 +65,7 @@ export async function obterFeriadosDoAno(ano) {
         const feriadosAPI = await resp.json();
         const listaAPI = Array.isArray(feriadosAPI) ? feriadosAPI : [];
 
-        // Mescla API + vésperas customizadas
+        // Mescla API + datas personalizadas (personalizadas têm prioridade)
         const mapa = new Map();
         listaAPI.forEach(f => mapa.set(f.date, f));
         custom.forEach(f => mapa.set(f.date, f));
@@ -48,7 +74,7 @@ export async function obterFeriadosDoAno(ano) {
         CACHE_FERIADOS.set(ano, resultado);
         return resultado;
     } catch (erro) {
-        console.warn('Falha ao buscar feriados na API (usando apenas datas customizadas):', erro);
+        console.warn('Falha ao buscar feriados na API (usando apenas datas personalizadas):', erro);
         CACHE_FERIADOS.set(ano, custom);
         return custom;
     } finally {
@@ -60,7 +86,7 @@ async function verificarFeriado(dataISO) {
     const ano = parseInt(dataISO.slice(0, 4), 10);
     const feriados = await obterFeriadosDoAno(ano);
     const feriado = feriados.find(f => f.date === dataISO);
-    return feriado ? { ehFeriado: true, nome: feriado.name } : { ehFeriado: false };
+    return feriado ? { ehFeriado: true, feriado, nome: feriado.name } : { ehFeriado: false };
 }
 
 export function intervalosAbertos(dia) {
@@ -80,11 +106,11 @@ export async function calcularStatusAcademia() {
     const dia = agora.getDay();
     const dataISO = agora.toLocaleDateString('sv-SE'); // YYYY-MM-DD local
 
-    const { ehFeriado, nome: nomeFeriado } = await verificarFeriado(dataISO);
+    const { ehFeriado, feriado, nome: nomeFeriado } = await verificarFeriado(dataISO);
 
     if (ehFeriado) {
         const horasDecimais = agora.getHours() + agora.getMinutes() / 60 + agora.getSeconds() / 3600;
-        const regraFeriado = HORARIOS_FERIADOS_CUSTOMIZADOS[nomeFeriado] || HORARIO_FERIADO_PADRAO;
+        const regraFeriado = obterRegraFeriado(feriado);
 
         let abertura = regraFeriado.abertura;
         let fechamento = regraFeriado.fechamento;

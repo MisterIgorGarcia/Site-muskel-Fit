@@ -1,6 +1,6 @@
-import { calcularStatusAcademia, obterFeriadosDoAno } from './status.js?v=5';
-import { formatarCronometro } from './utils.js?v=5';
-import { HORARIOS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js?v=5';
+import { calcularStatusAcademia, obterFeriadosDoAno, obterRegraFeriado } from './status.js?v=6';
+import { formatarCronometro } from './utils.js?v=6';
+import { HORARIOS } from './config.js?v=6';
 
 let atualizando = false;
 
@@ -165,7 +165,7 @@ async function abrirModalDiasSemana() {
             const textoEl = itemEl.querySelector('.mf-dia-horario-texto');
             const tagEl   = itemEl.querySelector('.mf-tag');
 
-            const regra = HORARIOS_FERIADOS_CUSTOMIZADOS[feriadoDoDia.name] || HORARIO_FERIADO_PADRAO;
+            const regra = obterRegraFeriado(feriadoDoDia);
 
             if (regra.abertura === null) {
                 if (textoEl) textoEl.innerHTML = '<i class="fa-solid fa-ban"></i> Fechado o dia todo';

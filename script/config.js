@@ -32,26 +32,44 @@ export const HORARIO_FERIADO_PADRAO = {
 };
 
 // =========================================================================
-// ⚙️ PAINEL DE CONTROLE DE FERIADOS
+// ⚙️ PAINEL DE CONTROLE DE FERIADOS (nomes vindos da BrasilAPI)
 // =========================================================================
 // Coloque o nome EXATO do feriado (como vem da BrasilAPI) e defina os horários.
 // Para deixar a academia FECHADA o dia todo, use: null
 // Qualquer feriado que NÃO estiver aqui, usará o HORARIO_FERIADO_PADRAO acima.
 export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
     "Confraternização Universal": { abertura: null, fechamento: null },
-    "Carnaval": { abertura: 6, fechamento: 18 },                         
-    "Sexta-feira Santa": { abertura: 6, fechamento: 18 },           
-    "Tiradentes": { abertura: 6, fechamento: 18 },                       
-    "Dia do Trabalhador": { abertura: 6, fechamento: 18 },               
-    "Corpus Christi": { abertura: 6, fechamento: 18 },                   
-    "Independência do Brasil": { abertura: 6, fechamento: 18 },          
+    "Carnaval": { abertura: 6, fechamento: 18 },
+    "Sexta-feira Santa": { abertura: 6, fechamento: 18 },
+    "Tiradentes": { abertura: 6, fechamento: 18 },
+    "Dia do Trabalhador": { abertura: 6, fechamento: 18 },
+    "Corpus Christi": { abertura: 6, fechamento: 18 },
+    "Independência do Brasil": { abertura: 6, fechamento: 18 },
     "Nossa Senhora Aparecida": { abertura: 6, fechamento: 18 },
-    "Finados": { abertura: 6, fechamento: 18 },                          
+    "Finados": { abertura: 6, fechamento: 18 },
     "Proclamação da República": { abertura: 6, fechamento: 18 },
     "Dia Nacional de Zumbi e da Consciência Negra": { abertura: 6, fechamento: 18 },
-    "Natal": { abertura: null, fechamento: null },
+    "Natal": { abertura: null, fechamento: null }
+};
 
-    // Vésperas (datas fixas mapeadas em status.js)
-    "Véspera de Natal": { abertura: 5, fechamento: 13 },
-    "Véspera de Ano Novo": { abertura: 5, fechamento: 13 }
+// =========================================================================
+// 📅 DATAS PERSONALIZADAS (vésperas, feriados locais, eventos...)
+// =========================================================================
+// Adicione novas datas aqui no final usando o formato "MM-DD" (mês-dia).
+// Formatos aceitos:
+//   1) Com horário próprio:
+//      "12-24": { nome: "Véspera de Natal", abertura: 6, fechamento: 13 },
+//      "06-12": { nome: "Aniversário da Cidade", abertura: null, fechamento: null },
+//   2) Apenas o nome (usa a regra de HORARIOS_FERIADOS_CUSTOMIZADOS pelo nome,
+//      ou HORARIO_FERIADO_PADRAO se não existir lá):
+//      "10-28": "Dia do Servidor",
+//
+// ⚠️ Importante: use sempre 2 dígitos para mês e dia (ex.: "05-01", "09-07").
+export const DATAS_PERSONALIZADAS = {
+    "12-24": { nome: "Véspera de Natal", abertura: 6, fechamento: 13 },
+    "12-31": { nome: "Véspera de Ano Novo", abertura: 6, fechamento: 13 }
+
+    // Exemplos para adicionar depois (basta descomentar ou criar novas linhas):
+    // "06-12": { nome: "Aniversário de Cruzeiro", abertura: null, fechamento: null },
+    // "10-28": "Dia do Servidor"
 };
