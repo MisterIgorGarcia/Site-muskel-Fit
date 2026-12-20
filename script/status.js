@@ -1,8 +1,23 @@
-import { HORARIOS, NOMES_DIAS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js?v=2';
+import {
+    HORARIOS,
+    NOMES_DIAS,
+    HORARIO_FERIADO_PADRAO,
+    HORARIOS_FERIADOS_CUSTOMIZADOS,
+    FERIADOS_DATAS_CUSTOMIZADAS
+} from './config.js?v=3';
 
 const CACHE_FERIADOS = new Map();
 
+function gerarFeriadosCustomizados(ano) {
+    return Object.entries(FERIADOS_DATAS_CUSTOMIZADAS).map(([mmdd, info]) => ({
+        date: `${ano}-${mmdd}`,
+        name: info.nome
+    }));
+}
+
 export async function obterFeriadosDoAno(ano) {
+    const custom = gerarFeriadosCustomizados(ano);
+
     if (CACHE_FERIADOS.has(ano)) return CACHE_FERIADOS.get(ano);
 
     const controller = new AbortController();
@@ -13,15 +28,22 @@ export async function obterFeriadosDoAno(ano) {
             signal: controller.signal
         });
         if (!resp.ok) throw new Error('Falha ao buscar feriados');
-        const feriados = await resp.json();
-        const lista = Array.isArray(feriados) ? feriados : [];
-        CACHE_FERIADOS.set(ano, lista);
-        return lista;
+        const feriadosAPI = await resp.json();
+        const listaAPI = Array.isArray(feriadosAPI) ? feriadosAPI : [];
+
+        // Mescla API + customizadas (customizadas têm prioridade se houver mesma data)
+        const mapa = new Map();
+        listaAPI.forEach(f => mapa.set(f.date, f));
+        custom.forEach(f => mapa.set(f.date, f));
+
+        const resultado = Array.from(mapa.values()).sort((a, b) => a.date.localeCompare(b.date));
+        CACHE_FERIADOS.set(ano, resultado);
+        return resultado;
     } catch (erro) {
-        console.warn('Falha ao buscar feriados (usando fallback vazio):', erro);
-        // Cacheia vazio para não ficar tentando repetidamente a cada segundo
-        CACHE_FERIADOS.set(ano, []);
-        return [];
+        console.warn('Falha ao buscar feriados na API (usando apenas datas customizadas):', erro);
+        // Mesmo se a API falhar, mantém as vésperas/feriados customizados
+        CACHE_FERIADOS.set(ano, custom);
+        return custom;
     } finally {
         clearTimeout(timeoutId);
     }
@@ -49,14 +71,14 @@ function formatarHoraLocal(h) {
 export async function calcularStatusAcademia() {
     const agora = new Date();
     const dia = agora.getDay();
-    const dataISO = agora.toLocaleDateString('sv-SE');
+    const dataISO = agora.toLocaleDateString('sv-SE'); // Formato YYYY-MM-DD local
 
     const { ehFeriado, nome: nomeFeriado } = await verificarFeriado(dataISO);
 
     if (ehFeriado) {
         const horasDecimais = agora.getHours() + agora.getMinutes() / 60 + agora.getSeconds() / 3600;
         const regraFeriado = HORARIOS_FERIADOS_CUSTOMIZADOS[nomeFeriado] || HORARIO_FERIADO_PADRAO;
-        
+
         let abertura = regraFeriado.abertura;
         let fechamento = regraFeriado.fechamento;
         const fechadoOdiaTodo = (abertura === null || fechamento === null);
@@ -86,8 +108,8 @@ export async function calcularStatusAcademia() {
         return {
             aberto,
             ehFeriado: true,
-            nomeFeriado: nomeFeriado,
-            fechadoOdiaTodo: fechadoOdiaTodo,
+            nomeFeriado,
+            fechadoOdiaTodo,
             horarioFeriado: { abertura, fechamento },
             proximoEvento,
             mensagem
