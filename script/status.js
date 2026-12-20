@@ -2,24 +2,31 @@ import {
     HORARIOS,
     NOMES_DIAS,
     HORARIO_FERIADO_PADRAO,
-    HORARIOS_FERIADOS_CUSTOMIZADOS,
-    FERIADOS_DATAS_CUSTOMIZADAS
-} from './config.js?v=3';
+    HORARIOS_FERIADOS_CUSTOMIZADOS
+} from './config.js?v=5';
 
 const CACHE_FERIADOS = new Map();
 
+// Vésperas definidas no config.js -> data fixa no formato MM-DD
+const MAPA_VESPERAS = {
+    "Véspera de Natal": "12-24",
+    "Véspera de Ano Novo": "12-31"
+};
+
 function gerarFeriadosCustomizados(ano) {
-    return Object.entries(FERIADOS_DATAS_CUSTOMIZADAS).map(([mmdd, info]) => ({
-        date: `${ano}-${mmdd}`,
-        name: info.nome
-    }));
+    const lista = [];
+    for (const [nome, mmdd] of Object.entries(MAPA_VESPERAS)) {
+        if (HORARIOS_FERIADOS_CUSTOMIZADOS[nome]) {
+            lista.push({ date: `${ano}-${mmdd}`, name: nome });
+        }
+    }
+    return lista;
 }
 
 export async function obterFeriadosDoAno(ano) {
-    const custom = gerarFeriadosCustomizados(ano);
-
     if (CACHE_FERIADOS.has(ano)) return CACHE_FERIADOS.get(ano);
 
+    const custom = gerarFeriadosCustomizados(ano);
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 1500);
 
@@ -28,10 +35,11 @@ export async function obterFeriadosDoAno(ano) {
             signal: controller.signal
         });
         if (!resp.ok) throw new Error('Falha ao buscar feriados');
+
         const feriadosAPI = await resp.json();
         const listaAPI = Array.isArray(feriadosAPI) ? feriadosAPI : [];
 
-        // Mescla API + customizadas (customizadas têm prioridade se houver mesma data)
+        // Mescla API + vésperas customizadas
         const mapa = new Map();
         listaAPI.forEach(f => mapa.set(f.date, f));
         custom.forEach(f => mapa.set(f.date, f));
@@ -41,7 +49,6 @@ export async function obterFeriadosDoAno(ano) {
         return resultado;
     } catch (erro) {
         console.warn('Falha ao buscar feriados na API (usando apenas datas customizadas):', erro);
-        // Mesmo se a API falhar, mantém as vésperas/feriados customizados
         CACHE_FERIADOS.set(ano, custom);
         return custom;
     } finally {
@@ -71,7 +78,7 @@ function formatarHoraLocal(h) {
 export async function calcularStatusAcademia() {
     const agora = new Date();
     const dia = agora.getDay();
-    const dataISO = agora.toLocaleDateString('sv-SE'); // Formato YYYY-MM-DD local
+    const dataISO = agora.toLocaleDateString('sv-SE'); // YYYY-MM-DD local
 
     const { ehFeriado, nome: nomeFeriado } = await verificarFeriado(dataISO);
 
@@ -81,13 +88,13 @@ export async function calcularStatusAcademia() {
 
         let abertura = regraFeriado.abertura;
         let fechamento = regraFeriado.fechamento;
-        const fechadoOdiaTodo = (abertura === null || fechamento === null);
-        const aberto = !fechadoOdiaTodo && (horasDecimais >= abertura && horasDecimais < fechamento);
+        const fechadoDiaTodo = (abertura === null || fechamento === null);
+        const aberto = !fechadoDiaTodo && (horasDecimais >= abertura && horasDecimais < fechamento);
 
         let proximoEvento = new Date(agora);
         let mensagem = '';
 
-        if (fechadoOdiaTodo) {
+        if (fechadoDiaTodo) {
             const proximoDia = (dia + 1) % 7;
             proximoEvento.setDate(proximoEvento.getDate() + 1);
             proximoEvento.setHours(HORARIOS[proximoDia].abertura, 0, 0, 0);
@@ -109,7 +116,7 @@ export async function calcularStatusAcademia() {
             aberto,
             ehFeriado: true,
             nomeFeriado,
-            fechadoOdiaTodo,
+            fechadoDiaTodo,
             horarioFeriado: { abertura, fechamento },
             proximoEvento,
             mensagem

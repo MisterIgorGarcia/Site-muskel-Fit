@@ -51,8 +51,7 @@ export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
     "Dia Nacional de Zumbi e da Consciência Negra": { abertura: 6, fechamento: 18 },
     "Natal": { abertura: null, fechamento: null },
 
-    // Vésperas (adicionadas via FERIADOS_DATAS_CUSTOMIZADAS)
+    // Vésperas (datas fixas mapeadas em status.js)
     "Véspera de Natal": { abertura: 6, fechamento: 13 },
-    "Natal": { abertura: null, fechamento: null },
     "Véspera de Ano Novo": { abertura: 6, fechamento: 13 }
 };

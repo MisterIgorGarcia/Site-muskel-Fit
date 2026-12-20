@@ -1,6 +1,6 @@
-import { calcularStatusAcademia, obterFeriadosDoAno } from './status.js?v=2';
-import { formatarCronometro } from './utils.js?v=2';
-import { HORARIOS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js?v=2';
+import { calcularStatusAcademia, obterFeriadosDoAno } from './status.js?v=5';
+import { formatarCronometro } from './utils.js?v=5';
+import { HORARIOS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js?v=5';
 
 let atualizando = false;
 
@@ -36,7 +36,6 @@ export async function atualizarCronometroHorarios() {
                 badge.classList.toggle('fechado', !status.aberto);
                 badge.style.borderColor = '';
             }
-
             if (bolinha) {
                 bolinha.style.backgroundColor = '';
                 bolinha.style.boxShadow = '';
@@ -51,12 +50,12 @@ export async function atualizarCronometroHorarios() {
 
             if (isHoje && status.ehFeriado) {
                 card.classList.add('card-feriado');
-                
+
                 const iconeEl = card.querySelector('.horario-icone i');
                 const linhas = card.querySelectorAll('.horario-linha');
                 const tagEl = card.querySelector('.horario-tag');
 
-                if (status.fechadoOdiaTodo) {
+                if (status.fechadoDiaTodo) {
                     if (iconeEl) iconeEl.className = 'fa-solid fa-calendar-xmark';
                     linhas.forEach(l => l.style.display = 'none');
                     if (tagEl) {
@@ -68,8 +67,8 @@ export async function atualizarCronometroHorarios() {
                 } else {
                     if (iconeEl) iconeEl.className = 'fa-solid fa-calendar-day';
                     if (linhas.length > 0) {
-                        const ab = status.horarioFeriado.abertura.toString().padStart(2, '0');
-                        const fe = status.horarioFeriado.fechamento.toString().padStart(2, '0');
+                        const ab = String(status.horarioFeriado.abertura).padStart(2, '0');
+                        const fe = String(status.horarioFeriado.fechamento).padStart(2, '0');
                         linhas[0].innerHTML = `<i class="fa-regular fa-clock"></i> ${ab}h — ${fe}h`;
                         for (let i = 1; i < linhas.length; i++) linhas[i].style.display = 'none';
                     }
@@ -88,7 +87,7 @@ export async function atualizarCronometroHorarios() {
 }
 
 // ==========================================
-// LÓGICA DO MODAL DE HORÁRIOS (SEGUNDA A SEXTA)
+// MODAL DE HORÁRIOS (SEGUNDA A SEXTA)
 // ==========================================
 async function abrirModalDiasSemana() {
     const modalAntigo = document.getElementById('modal-dias-semana');
@@ -109,7 +108,6 @@ async function abrirModalDiasSemana() {
     const nomesDias = ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'];
     let listaHTML = '';
 
-    // 1. Monta os dias normais imediatamente (sem esperar API)
     for (let i = 0; i < 5; i++) {
         const dataDia = new Date(segunda);
         dataDia.setDate(segunda.getDate() + i);
@@ -143,7 +141,6 @@ async function abrirModalDiasSemana() {
         </div>
     `;
 
-    // 2. Adiciona ao DOM imediatamente e fecha handlers
     document.body.appendChild(overlay);
 
     document.getElementById('btn-fechar-modal').onclick = () => overlay.remove();
@@ -151,7 +148,6 @@ async function abrirModalDiasSemana() {
         if (e.target === overlay) overlay.remove();
     };
 
-    // 3. Busca feriados em segundo plano (máx 1.5s) e atualiza o modal
     const feriadosAno = await obterFeriadosDoAno(anoAtual);
     if (!feriadosAno || feriadosAno.length === 0) return;
 
@@ -166,7 +162,6 @@ async function abrirModalDiasSemana() {
             if (!itemEl) continue;
 
             itemEl.classList.add('mf-dia-feriado');
-
             const textoEl = itemEl.querySelector('.mf-dia-horario-texto');
             const tagEl   = itemEl.querySelector('.mf-tag');
 
@@ -192,20 +187,16 @@ async function abrirModalDiasSemana() {
 }
 
 export function iniciarCronometro() {
-    // 1. Configura o clique e o ícone IMEDIATAMENTE
     const cardSegundaSexta = document.querySelector('.card-horario[data-dia="1,2,3,4,5"]');
     if (cardSegundaSexta) {
         cardSegundaSexta.style.cursor = 'pointer';
-        
         const titulo = cardSegundaSexta.querySelector('h3');
         if (titulo && !titulo.innerHTML.includes('fa-up-right-and-down-left')) {
             titulo.innerHTML += ' <i class="fa-solid fa-up-right-and-down-left-from-center" style="font-size: 0.8rem; opacity: 0.5; margin-left: 5px;"></i>';
         }
-
         cardSegundaSexta.addEventListener('click', abrirModalDiasSemana);
     }
 
-    // 2. Atualiza o cronômetro e agenda o intervalo sem travar
     atualizarCronometroHorarios();
     setInterval(atualizarCronometroHorarios, 1000);
 }
