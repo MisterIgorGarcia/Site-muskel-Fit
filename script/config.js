@@ -52,6 +52,6 @@ export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
     "Natal": { abertura: null, fechamento: null },
 
     // Vésperas (datas fixas mapeadas em status.js)
-    "Véspera de Natal": { abertura: 6, fechamento: 13 },
-    "Véspera de Ano Novo": { abertura: 6, fechamento: 13 }
+    "Véspera de Natal": { abertura: 5, fechamento: 13 },
+    "Véspera de Ano Novo": { abertura: 5, fechamento: 13 }
 };
