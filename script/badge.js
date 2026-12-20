@@ -1,6 +1,4 @@
-//ESTE ARQUIVO CONTROLA TODA FUNCIONALIDADE DAS BADGES DE ABERTO OU FECHADO DO SITE//
-
-import { HORARIOS_BADGE } from './config.js';
+import { HORARIOS_BADGE } from './config.js?v=2';
 
 export function atualizarBadge() {
     const agora = new Date();
@@ -34,7 +32,6 @@ export function atualizarBadge() {
     badge.classList.toggle('aberto', aberto);
     badge.classList.toggle('fechado', !aberto);
 
-    // Limpa estilos inline para não conflitar com o CSS
     badge.style.borderColor = '';
     if (bolinha) {
         bolinha.style.backgroundColor = '';

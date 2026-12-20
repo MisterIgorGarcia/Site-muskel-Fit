@@ -1,45 +1,36 @@
-import { HORARIOS, NOMES_DIAS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js';
+import { HORARIOS, NOMES_DIAS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js?v=2';
 
 const CACHE_FERIADOS = new Map();
-const PROMESSAS_EM_ANDAMENTO = new Map();
 
 export async function obterFeriadosDoAno(ano) {
     if (CACHE_FERIADOS.has(ano)) return CACHE_FERIADOS.get(ano);
 
-    // Evita disparar várias requisições simultâneas para o mesmo ano
-    if (PROMESSAS_EM_ANDAMENTO.has(ano)) {
-        return PROMESSAS_EM_ANDAMENTO.get(ano);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 1500);
+
+    try {
+        const resp = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`, {
+            signal: controller.signal
+        });
+        if (!resp.ok) throw new Error('Falha ao buscar feriados');
+        const feriados = await resp.json();
+        const lista = Array.isArray(feriados) ? feriados : [];
+        CACHE_FERIADOS.set(ano, lista);
+        return lista;
+    } catch (erro) {
+        console.warn('Falha ao buscar feriados (usando fallback vazio):', erro);
+        // Cacheia vazio para não ficar tentando repetidamente a cada segundo
+        CACHE_FERIADOS.set(ano, []);
+        return [];
+    } finally {
+        clearTimeout(timeoutId);
     }
-
-    const promessa = (async () => {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2500);
-
-        try {
-            const resp = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`, {
-                signal: controller.signal
-            });
-            if (!resp.ok) throw new Error('Falha ao buscar feriados');
-            const feriados = await resp.json();
-            CACHE_FERIADOS.set(ano, feriados);
-            return feriados;
-        } catch (erro) {
-            console.error('Erro ao buscar feriados:', erro);
-            return [];
-        } finally {
-            clearTimeout(timeoutId);
-            PROMESSAS_EM_ANDAMENTO.delete(ano);
-        }
-    })();
-
-    PROMESSAS_EM_ANDAMENTO.set(ano, promessa);
-    return promessa;
 }
 
 async function verificarFeriado(dataISO) {
     const ano = parseInt(dataISO.slice(0, 4), 10);
     const feriados = await obterFeriadosDoAno(ano);
-    const feriado = Array.isArray(feriados) ? feriados.find(f => f.date === dataISO) : null;
+    const feriado = feriados.find(f => f.date === dataISO);
     return feriado ? { ehFeriado: true, nome: feriado.name } : { ehFeriado: false };
 }
 
@@ -58,7 +49,7 @@ function formatarHoraLocal(h) {
 export async function calcularStatusAcademia() {
     const agora = new Date();
     const dia = agora.getDay();
-    const dataISO = agora.toLocaleDateString('sv-SE'); // Formato YYYY-MM-DD local
+    const dataISO = agora.toLocaleDateString('sv-SE');
 
     const { ehFeriado, nome: nomeFeriado } = await verificarFeriado(dataISO);
 

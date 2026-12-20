@@ -1,11 +1,10 @@
-import { calcularStatusAcademia, obterFeriadosDoAno } from './status.js';
-import { formatarCronometro } from './utils.js';
-import { HORARIOS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js';
+import { calcularStatusAcademia, obterFeriadosDoAno } from './status.js?v=2';
+import { formatarCronometro } from './utils.js?v=2';
+import { HORARIOS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js?v=2';
 
 let atualizando = false;
 
 export async function atualizarCronometroHorarios() {
-    // Evita execuções sobrepostas caso uma chamada demore
     if (atualizando) return;
     atualizando = true;
 
@@ -101,7 +100,6 @@ async function abrirModalDiasSemana() {
 
     const agora = new Date();
     const anoAtual = agora.getFullYear();
-    const feriadosAno = await obterFeriadosDoAno(anoAtual);
 
     const diaSemanaAtual = agora.getDay();
     const diffParaSegunda = diaSemanaAtual === 0 ? 1 : 1 - diaSemanaAtual;
@@ -111,43 +109,23 @@ async function abrirModalDiasSemana() {
     const nomesDias = ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'];
     let listaHTML = '';
 
+    // 1. Monta os dias normais imediatamente (sem esperar API)
     for (let i = 0; i < 5; i++) {
         const dataDia = new Date(segunda);
         dataDia.setDate(segunda.getDate() + i);
-        
-        const dataISO = dataDia.toLocaleDateString('sv-SE');
-        const feriadoDoDia = Array.isArray(feriadosAno) ? feriadosAno.find(f => f.date === dataISO) : null;
-        
-        let horarioTexto = '';
-        let tagHTML = '';
-        let classeItem = 'mf-dia-item';
-
-        if (feriadoDoDia) {
-            const regra = HORARIOS_FERIADOS_CUSTOMIZADOS[feriadoDoDia.name] || HORARIO_FERIADO_PADRAO;
-            if (regra.abertura === null) {
-                horarioTexto = 'Fechado o dia todo';
-                tagHTML = `<span class="mf-tag fechado">${feriadoDoDia.name}</span>`;
-            } else {
-                horarioTexto = `${String(regra.abertura).padStart(2, '0')}h — ${String(regra.fechamento).padStart(2, '0')}h`;
-                tagHTML = `<span class="mf-tag feriado">${feriadoDoDia.name}</span>`;
-            }
-            classeItem += ' mf-dia-feriado';
-        } else {
-            const diaIndex = i + 1;
-            const regraNormal = HORARIOS[diaIndex];
-            horarioTexto = `${String(regraNormal.abertura).padStart(2, '0')}h — ${String(regraNormal.fechamento).padStart(2, '0')}h`;
-            tagHTML = `<span class="mf-tag normal">Normal</span>`;
-        }
+        const diaIndex = i + 1;
+        const regraNormal = HORARIOS[diaIndex];
+        const horarioTexto = `${String(regraNormal.abertura).padStart(2, '0')}h — ${String(regraNormal.fechamento).padStart(2, '0')}h`;
 
         listaHTML += `
-            <div class="${classeItem}">
+            <div class="mf-dia-item" data-index="${i}">
                 <div class="mf-dia-info">
                     <strong>${nomesDias[i]}</strong>
                     <span>${dataDia.getDate().toString().padStart(2, '0')}/${(dataDia.getMonth() + 1).toString().padStart(2, '0')}</span>
                 </div>
                 <div class="mf-dia-horario">
-                    <span><i class="fa-regular fa-clock"></i> ${horarioTexto}</span>
-                    ${tagHTML}
+                    <span class="mf-dia-horario-texto"><i class="fa-regular fa-clock"></i> ${horarioTexto}</span>
+                    <span class="mf-tag normal">Normal</span>
                 </div>
             </div>
         `;
@@ -165,16 +143,56 @@ async function abrirModalDiasSemana() {
         </div>
     `;
 
+    // 2. Adiciona ao DOM imediatamente e fecha handlers
     document.body.appendChild(overlay);
 
     document.getElementById('btn-fechar-modal').onclick = () => overlay.remove();
     overlay.onclick = (e) => {
         if (e.target === overlay) overlay.remove();
     };
+
+    // 3. Busca feriados em segundo plano (máx 1.5s) e atualiza o modal
+    const feriadosAno = await obterFeriadosDoAno(anoAtual);
+    if (!feriadosAno || feriadosAno.length === 0) return;
+
+    for (let i = 0; i < 5; i++) {
+        const dataDia = new Date(segunda);
+        dataDia.setDate(segunda.getDate() + i);
+        const dataISO = dataDia.toLocaleDateString('sv-SE');
+        const feriadoDoDia = feriadosAno.find(f => f.date === dataISO);
+
+        if (feriadoDoDia) {
+            const itemEl = overlay.querySelector(`.mf-dia-item[data-index="${i}"]`);
+            if (!itemEl) continue;
+
+            itemEl.classList.add('mf-dia-feriado');
+
+            const textoEl = itemEl.querySelector('.mf-dia-horario-texto');
+            const tagEl   = itemEl.querySelector('.mf-tag');
+
+            const regra = HORARIOS_FERIADOS_CUSTOMIZADOS[feriadoDoDia.name] || HORARIO_FERIADO_PADRAO;
+
+            if (regra.abertura === null) {
+                if (textoEl) textoEl.innerHTML = '<i class="fa-solid fa-ban"></i> Fechado o dia todo';
+                if (tagEl) {
+                    tagEl.className = 'mf-tag fechado';
+                    tagEl.textContent = feriadoDoDia.name;
+                }
+            } else {
+                const ab = String(regra.abertura).padStart(2, '0');
+                const fe = String(regra.fechamento).padStart(2, '0');
+                if (textoEl) textoEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${ab}h — ${fe}h`;
+                if (tagEl) {
+                    tagEl.className = 'mf-tag feriado';
+                    tagEl.textContent = feriadoDoDia.name;
+                }
+            }
+        }
+    }
 }
 
 export function iniciarCronometro() {
-    // 1. Configura o card "Segunda a Sexta" imediatamente (sem esperar API)
+    // 1. Configura o clique e o ícone IMEDIATAMENTE
     const cardSegundaSexta = document.querySelector('.card-horario[data-dia="1,2,3,4,5"]');
     if (cardSegundaSexta) {
         cardSegundaSexta.style.cursor = 'pointer';
@@ -187,7 +205,7 @@ export function iniciarCronometro() {
         cardSegundaSexta.addEventListener('click', abrirModalDiasSemana);
     }
 
-    // 2. Dispara a primeira atualização e agenda o intervalo de 1s sem bloquear
+    // 2. Atualiza o cronômetro e agenda o intervalo sem travar
     atualizarCronometroHorarios();
     setInterval(atualizarCronometroHorarios, 1000);
 }
