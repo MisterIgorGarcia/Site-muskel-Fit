@@ -35,10 +35,10 @@ export const HORARIO_FERIADO_PADRAO = {
 // ⚙️ PAINEL DE CONTROLE DE FERIADOS
 // =========================================================================
 // Coloque o nome EXATO do feriado (como vem da BrasilAPI) e defina os horários.
-// Para deixar a academia FECHADA o dia todo, use: abertura: null
+// Para deixar a academia FECHADA o dia todo, use: null
 // Qualquer feriado que NÃO estiver aqui, usará o HORARIO_FERIADO_PADRAO acima.
 export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
-    "Ano Novo": { abertura: null, fechamento: null }, // 1 de Jan (Fechado)
+    "Ano Novo": { abertura: null, fechamento: null },
     "Carnaval": { abertura: 6, fechamento: 18 },                         
     "Sexta-feira Santa": { abertura: 6, fechamento: 18 },           
     "Tiradentes": { abertura: 6, fechamento: 18 },                       
@@ -49,7 +49,7 @@ export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
     "Finados": { abertura: 6, fechamento: 18 },                          
     "Proclamação da República": { abertura: 6, fechamento: 18 },
     "Dia Nacional de Zumbi e da Consciência Negra": { abertura: 6, fechamento: 18 },
-    "Vespera de Natal": { abertura: 6, fechamento: 18 },
-    "Natal": { abertura: 6, fechamento: 18 },
-    "Vespera de Ano Novo": { abertura: 6, fechamento: 18 }       
+    "Vespera de Natal": { abertura: 6, fechamento: 13 },
+    "Natal": { abertura: null, fechamento: null },
+    "Vespera de Ano Novo": { abertura: 6, fechamento: 13 }
 };
