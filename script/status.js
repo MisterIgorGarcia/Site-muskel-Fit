@@ -1,26 +1,45 @@
 import { HORARIOS, NOMES_DIAS, HORARIO_FERIADO_PADRAO, HORARIOS_FERIADOS_CUSTOMIZADOS } from './config.js';
 
 const CACHE_FERIADOS = new Map();
+const PROMESSAS_EM_ANDAMENTO = new Map();
 
-// ADICIONADO EXPORT AQUI
 export async function obterFeriadosDoAno(ano) {
     if (CACHE_FERIADOS.has(ano)) return CACHE_FERIADOS.get(ano);
-    try {
-        const resp = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`);
-        if (!resp.ok) throw new Error('Falha ao buscar feriados');
-        const feriados = await resp.json();
-        CACHE_FERIADOS.set(ano, feriados);
-        return feriados;
-    } catch (erro) {
-        console.error('Erro ao buscar feriados:', erro);
-        return [];
+
+    // Evita disparar várias requisições simultâneas para o mesmo ano
+    if (PROMESSAS_EM_ANDAMENTO.has(ano)) {
+        return PROMESSAS_EM_ANDAMENTO.get(ano);
     }
+
+    const promessa = (async () => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500);
+
+        try {
+            const resp = await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`, {
+                signal: controller.signal
+            });
+            if (!resp.ok) throw new Error('Falha ao buscar feriados');
+            const feriados = await resp.json();
+            CACHE_FERIADOS.set(ano, feriados);
+            return feriados;
+        } catch (erro) {
+            console.error('Erro ao buscar feriados:', erro);
+            return [];
+        } finally {
+            clearTimeout(timeoutId);
+            PROMESSAS_EM_ANDAMENTO.delete(ano);
+        }
+    })();
+
+    PROMESSAS_EM_ANDAMENTO.set(ano, promessa);
+    return promessa;
 }
 
 async function verificarFeriado(dataISO) {
     const ano = parseInt(dataISO.slice(0, 4), 10);
     const feriados = await obterFeriadosDoAno(ano);
-    const feriado = feriados.find(f => f.date === dataISO);
+    const feriado = Array.isArray(feriados) ? feriados.find(f => f.date === dataISO) : null;
     return feriado ? { ehFeriado: true, nome: feriado.name } : { ehFeriado: false };
 }
 
