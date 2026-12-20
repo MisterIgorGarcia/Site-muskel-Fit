@@ -23,19 +23,22 @@ export function atualizarBadge() {
 
     const badge = document.getElementById('statusatualhtml');
     if (!badge) return;
+
     const texto = document.getElementById('texto-bolinha');
     const bolinha = badge.querySelector('.bolinha');
 
-    if (aberto) {
-        texto.textContent = 'ABERTO AGORA';
-        bolinha.style.backgroundColor = '#22c55e';
-        bolinha.style.boxShadow = '0 0 8px rgba(34, 197, 94, 0.8)';
-        badge.style.borderColor = '#22c55e';
-    } else {
-        texto.textContent = 'FECHADO AGORA';
-        bolinha.style.backgroundColor = '#ef4444';
-        bolinha.style.boxShadow = '0 0 8px rgba(239, 68, 68, 0.8)';
-        badge.style.borderColor = '#ef4444';
+    if (texto) {
+        texto.textContent = aberto ? 'ABERTO AGORA' : 'FECHADO AGORA';
+    }
+
+    badge.classList.toggle('aberto', aberto);
+    badge.classList.toggle('fechado', !aberto);
+
+    // Limpa estilos inline para não conflitar com o CSS
+    badge.style.borderColor = '';
+    if (bolinha) {
+        bolinha.style.backgroundColor = '';
+        bolinha.style.boxShadow = '';
     }
 }
 

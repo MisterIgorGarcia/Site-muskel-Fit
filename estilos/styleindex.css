@@ -4,6 +4,22 @@
 .bolinha::after { content: ""; position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; transform: translate(-50%, -50%); background-color: inherit; border-radius: 50%; animation: pulsar-status 1.8s ease-out infinite; pointer-events: none; } 
 @keyframes pulsar-status { 0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; } 100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; } }
 
+/* Estados da badge: ABERTO (verde) / FECHADO (vermelho) */
+.status-atual.aberto {
+    border-color: #22c55e;
+}
+.status-atual.aberto .bolinha {
+    background-color: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+.status-atual.fechado {
+    border-color: #ef4444;
+}
+.status-atual.fechado .bolinha {
+    background-color: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
 /* ===================== SEÇÃO HERO ===================== */ 
 .hero { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 80px 20px; background-color: var(--cor-primaria); text-align: left; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; } 
 .hero-texto { flex: 1; max-width: 550px; } 

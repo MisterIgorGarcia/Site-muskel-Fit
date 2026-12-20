@@ -9,7 +9,7 @@ export const HORARIOS = {
     3: { abertura: 5,  fechamento: 22 },                                 // Quarta
     4: { abertura: 5,  fechamento: 22 },                                 // Quinta
     5: { abertura: 5,  fechamento: 22 },                                 // Sexta
-    6: { abertura: 6,  fechamento: 18, pausa: { inicio: 12, fim: 14 } }  // Sábado COM pausa
+    6: { abertura: 7,  fechamento: 18, pausa: { inicio: 12, fim: 14 } }  // Sábado COM pausa
 };
 
 //Constante contendo os nomes dos dias da semana
@@ -21,8 +21,8 @@ export const NOMES_DIAS = [
 // Cards e Horários usados apenas pela BADGE (independentes do cronômetro)
 export const HORARIOS_BADGE = {
     semana: { abre: 5, fecha: 22 },       // Seg–Sex
-    sabado: { manha: [6, 12], tarde: [14, 18] },
-    domingo: { abre: 8, fecha: 12 }
+    sabado: { manha: [7, 12], tarde: [14, 18] },
+    domingo: { abre: 8, fecha: 13 }
 };
 
 // Horário PADRÃO para feriados (6h às 18h)
@@ -38,7 +38,7 @@ export const HORARIO_FERIADO_PADRAO = {
 // Para deixar a academia FECHADA o dia todo, use: abertura: null
 // Qualquer feriado que NÃO estiver aqui, usará o HORARIO_FERIADO_PADRAO acima.
 export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
-    "Confraternização Universal": { abertura: null, fechamento: null }, // 1 de Jan (Fechado)
+    "Ano Novo": { abertura: null, fechamento: null }, // 1 de Jan (Fechado)
     "Carnaval": { abertura: 6, fechamento: 18 },                         
     "Sexta-feira Santa": { abertura: 6, fechamento: 18 },           
     "Tiradentes": { abertura: 6, fechamento: 18 },                       
@@ -49,5 +49,7 @@ export const HORARIOS_FERIADOS_CUSTOMIZADOS = {
     "Finados": { abertura: 6, fechamento: 18 },                          
     "Proclamação da República": { abertura: 6, fechamento: 18 },
     "Dia Nacional de Zumbi e da Consciência Negra": { abertura: 6, fechamento: 18 },
-    "Natal": { abertura: 6, fechamento: 18 }                        
+    "Vespera de Natal": { abertura: 6, fechamento: 18 },
+    "Natal": { abertura: 6, fechamento: 18 },
+    "Vespera de Ano Novo": { abertura: 6, fechamento: 18 }       
 };

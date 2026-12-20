@@ -20,9 +20,23 @@ export async function atualizarCronometroHorarios() {
 
     const badgeHero = document.getElementById('texto-bolinha');
     if (badgeHero) {
+        const badge = badgeHero.parentElement;
+        const bolinha = badge ? badge.querySelector('.bolinha') : null;
+
         badgeHero.textContent = status.aberto ? 'ABERTO AGORA' : 'FECHADO AGORA';
-        badgeHero.parentElement.classList.toggle('aberto', status.aberto);
-        badgeHero.parentElement.classList.toggle('fechado', !status.aberto);
+
+        if (badge) {
+            badge.classList.toggle('aberto', status.aberto);
+            badge.classList.toggle('fechado', !status.aberto);
+
+            // Limpa possíveis estilos inline antigos
+            badge.style.borderColor = '';
+        }
+
+        if (bolinha) {
+            bolinha.style.backgroundColor = '';
+            bolinha.style.boxShadow = '';
+        }
     }
 
     const dia = agora.getDay();
