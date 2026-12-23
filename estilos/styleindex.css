@@ -373,6 +373,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 0; /* remove o gap de 40px herdado da regra antiga */
+    padding: 8px 20px 40px; /* reduz o espaço acima das abas (antes era 80px) */
 }
 
 .mf-abas-localizacao {
@@ -384,7 +386,7 @@
     border: 1px solid #2a2a2a;
     border-radius: 999px;
     padding: 5px;
-    margin: 0 auto 35px;
+    margin: 0 auto 10px; /* reduzido de 35px para 10px */
 }
 
 .mf-aba-btn {
@@ -426,10 +428,15 @@
 }
 
 @media (max-width: 768px) {
+    #localizacao {
+        padding: 6px 20px 30px; /* mantém o topo compacto no celular */
+    }
+
     .mf-abas-localizacao {
         width: 100%;
         border-radius: 14px;
         padding: 6px;
+        margin-bottom: 10px;
     }
 
     .mf-aba-btn {
