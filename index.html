@@ -1,95 +1,103 @@
 <!DOCTYPE html>
-    <html lang="pt-br">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Muskel Fit - Academia</title>
-        <link rel="stylesheet" href="estilos/style.css">
-        <link rel="stylesheet" href="estilos/styleindex.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> <!-- Font Awesome (Para importar icones do ZAP, Instagram e outros)-->
-        <!--=========Essa seção serve para mostrar a preview do Link da pagina quando for enviado para alguém, lembre-se META TAGS apenas dentro do HEAD=============--->
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="https://misterigorgarcia.github.io/Site-muskel-Fit/">
-        <meta property="og:title" content="Muskel Fit Academia – Saúde, Força e Resultados">
-        <meta property="og:description" content="Venha treinar na Muskel Fit em Cruzeiro - SP. Planos acessíveis, ambiente moderno, café gratuito e avaliação física completa. Aceitamos Gympass e TotalPass.">
-        <meta property="og:image" content="https://misterigorgarcia.github.io/Site-muskel-Fit/imagens/preview.jpg">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:locale" content="pt_BR">
-        <meta property="og:site_name" content="Muskel Fit">
-        <!-- para twitter ou X -->
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="Muskel Fit Academia – Saúde, Força e Resultados">
-        <meta name="twitter:description" content="Venha treinar na Muskel Fit em Cruzeiro - SP. Planos acessíveis, ambiente moderno, café gratuito e avaliação física completa.">
-        <meta name="twitter:image" content="https://misterigorgarcia.github.io/Site-muskel-Fit/imagens/preview.jpg">
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muskel Fit - Academia</title>
+    <link rel="stylesheet" href="estilos/style.css">
+    <link rel="stylesheet" href="estilos/styleindex.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> <!-- Font Awesome (Para importar icones do ZAP, Instagram e outros)-->
+    <!--=========Essa seção serve para mostrar a preview do Link da pagina quando for enviado para alguém, lembre-se META TAGS apenas dentro do HEAD=============--->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://misterigorgarcia.github.io/Site-muskel-Fit/">
+    <meta property="og:title" content="Muskel Fit Academia – Saúde, Força e Resultados">
+    <meta property="og:description" content="Venha treinar na Muskel Fit em Cruzeiro - SP. Planos acessíveis, ambiente moderno, café gratuito e avaliação física completa. Aceitamos Gympass e TotalPass.">
+    <meta property="og:image" content="https://misterigorgarcia.github.io/Site-muskel-Fit/imagens/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Muskel Fit">
+    <!-- para twitter ou X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Muskel Fit Academia – Saúde, Força e Resultados">
+    <meta name="twitter:description" content="Venha treinar na Muskel Fit em Cruzeiro - SP. Planos acessíveis, ambiente moderno, café gratuito e avaliação física completa.">
+    <meta name="twitter:image" content="https://misterigorgarcia.github.io/Site-muskel-Fit/imagens/preview.jpg">
 
-        <!-- Titulo de propriedade do site para a conta de gmail pagamentosmuskelfit-->
-        <meta name="google-site-verification" content="zotLw93GhQyZ23MMwff7O-4jJOlTtwHqAW5MSgXFWAA" />
+    <!-- Titulo de propriedade do site para a conta de gmail pagamentosmuskelfit-->
+    <meta name="google-site-verification" content="zotLw93GhQyZ23MMwff7O-4jJOlTtwHqAW5MSgXFWAA" />
 
-        <!--ANALITICS DO VERCEL-->
-        <script> 
-            window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; 
-        </script> 
-        <script defer src="/_vercel/insights/script.js">
-        </script>
-    </head>
-    <body>
-      <!-- ===================== CABEÇALHO ===================== -->    
-    <header id="cabecalho">
-        <h1><span class="spanm">M</span>USKEL <span class="spanfit">FIT</span></h1>
-        <!-- Botão hambúrguer (só aparece no celular) -->
-        <button id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
-            <span class="linha"></span>
-            <span class="linha"></span>
-            <span class="linha"></span>
-        </button>
-        <!-- <nav> é o elemento certo pra agrupar links de navegação do site -->
-        <nav id="menu-nav">
-            <ul>
-                
-                <li><a href="#hero">Matricula e Mensalidade</a></li>
-                <li><a href="#localizacao">Localização e Contato</a></li>
-                <li><a href="#sobre">Diferenciais</a></li>
-                <li><a href="#planos">Nossos Planos</a></li>
-                <li><a href="#horario">Horários</a></li>
-                <li><a href="#avaliacao">Avalie-nos</a></li>
-                <li><a href="administracao/admin.html" style="color: #f8ffb4">Área de Gerência</a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- ===================== SEÇÃO HERO (BANNER PRINCIPAL) ===================== -->
-    <!-- Essa é a primeira coisa grande que o usuário vê ao entrar no site -->
-    <section id='hero' class="hero">
-        <div class="hero-imagem">
-            <img src="imagens/avatar.webp" alt="Imagem Quebrada por algum motivo...">
+    <!--ANALITICS DO VERCEL-->
+    <script> 
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; 
+    </script> 
+    <script defer src="/_vercel/insights/script.js">
+    </script>
+</head>
+<body>
+  <!-- ===================== CABEÇALHO ===================== -->    
+<header id="cabecalho">
+    <h1><span class="spanm">M</span>USKEL <span class="spanfit">FIT</span></h1>
+    <!-- Botão hambúrguer (só aparece no celular) -->
+    <button id="btn-menu" class="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span class="linha"></span>
+        <span class="linha"></span>
+        <span class="linha"></span>
+    </button>
+    <!-- <nav> é o elemento certo pra agrupar links de navegação do site -->
+    <nav id="menu-nav">
+        <ul>
+            <li><a href="#hero">Matricula e Mensalidade</a></li>
+            <li><a href="#localizacao">Localização e Contato</a></li>
+            <li><a href="#sobre">Diferenciais</a></li>
+            <li><a href="#planos">Nossos Planos</a></li>
+            <li><a href="#horario">Horários</a></li>
+            <li><a href="#avaliacao">Avalie-nos</a></li>
+            <li><a href="administracao/admin.html" style="color: #f8ffb4">Área de Gerência</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ===================== SEÇÃO HERO (BANNER PRINCIPAL) ===================== -->
+<section id='hero' class="hero">
+    <div class="hero-imagem">
+        <img src="imagens/avatar.webp" alt="Imagem Quebrada por algum motivo...">
+    </div>
+
+    <div class="hero-texto">
+        <div id="statusatualhtml" class="status-atual">
+            <span class="bolinha"></span>
+            <span id="texto-bolinha">ABERTO AGORA</span>
         </div>
 
-        <div class="hero-texto">
-            <div id="statusatualhtml" class="status-atual">
-                <span class="bolinha"></span>
-                <span id="texto-bolinha">ABERTO AGORA</span>
-            </div>
+        <h2>Transforme seu corpo. <br>Transforme sua vida.</h2>
 
-            <h2>Transforme seu corpo. <br>Transforme sua vida.</h2>
+        <p>Na Muskel Fit você treina com estrutura completa e acompanhamento profissional.</p>
+        <p>A academia perfeita para você alcançar a sua melhor versão em Cruzeiro e Região.</p>
 
-            <p>Na Muskel Fit você treina com estrutura completa e acompanhamento profissional.</p>
-            <p>A academia perfeita para você alcançar a sua melhor versão em Cruzeiro e Região.</p>
+        <!-- Container dos botões -->
+        <div class="hero-botoes">
+            <a href="matriculas/matricula-aluno.html" class="btn-amarelo" onclick="sessionStorage.setItem('acessoMatriculaAluno', 'sim')">
+                <i class="fa-solid fa-dumbbell"></i> Clique aqui para fazer a sua matricula.
+            </a>
 
-            <!-- Container dos botões -->
-            <div class="hero-botoes">
-                <a href="matriculas/matricula-aluno.html" class="btn-amarelo" onclick="sessionStorage.setItem('acessoMatriculaAluno', 'sim')">
-                    <i class="fa-solid fa-dumbbell"></i> Clique aqui para fazer a sua matricula.
-                </a>
-
-                <a href="matriculas/matricula.html" class="btn-amarelo" onclick="sessionStorage.setItem('acessoMatricula', 'sim')">
-                    <i class="fa-solid fa-file-invoice-dollar"></i> Clique aqui para pagar a sua mensalidade.
-                </a>
-            </div>
+            <a href="matriculas/matricula.html" class="btn-amarelo" onclick="sessionStorage.setItem('acessoMatricula', 'sim')">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Clique aqui para pagar a sua mensalidade.
+            </a>
         </div>
-    </section>
-    <hr class="separador">
-    <!-- ===================== Localização com Embed do Google Maps ===================== -->
-    <section id="localizacao" class="secao">
+    </div>
+</section>
+<hr class="separador">
+
+<!-- ===================== Localização com Embed do Google Maps ===================== -->
+<section id="localizacao" class="secao">
+    <!-- ABAS DE UNIDADE -->
+    <div class="mf-abas mf-abas-localizacao" data-grupo-abas="localizacao">
+        <button type="button" class="mf-aba-btn ativa" data-aba-btn="cruzeiro">Cruzeiro - SP</button>
+        <button type="button" class="mf-aba-btn" data-aba-btn="engenheiro-passos">Engenheiro Passos (Resende - RJ)</button>
+    </div>
+
+    <!-- PAINEL CRUZEIRO - SP -->
+    <div class="mf-aba-painel ativa" data-aba-painel="cruzeiro">
         <div class="mapa-texto">
             <h2>Onde nós estamos</h2>
             <ul class="info-localizacao">
@@ -133,377 +141,64 @@
                     style="border:0;" allowfullscreen="" loading="lazy"
                     referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
-    </section>
-    <!-- ===================== AVALIAÇÃO NO GOOGLE ===================== -->
-    <section id="avaliacao" class="secao secao-avaliacao">
-        <h2>Você treina com a gente?</h2>
-        <p class="avaliacao-subtitulo">
-            Sua opinião ajuda outras pessoas a encontrarem a <span class="destaque">Muskel Fit</span>.
-        </p>
-        <a href="https://search.google.com/local/writereview?placeid=ChIJnyx1YOb1nQAR8_3UdONwtqo"
-        target="_blank" rel="noopener"
-        class="btn-avaliar"
-        aria-label="Avaliar a Muskel Fit no Google">
-            <span class="estrelas" aria-hidden="true">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-            </span>
-            <span class="btn-avaliar-texto">Avalie já a <strong>MUSKEL FIT</strong></span>
-            <i class="fa-solid fa-arrow-up-right-from-square btn-avaliar-seta" aria-hidden="true"></i>
-        </a>
-    </section>
-    <hr class="separador">
+    </div>
 
-    <!-- ===================== SEÇÃO SOBRE ===================== -->
-    <section id="sobre" class="secao">
-        <h1>Sobre a <span class="destaque">Muskel Fit</span></h1>
-        <p>
-            Fundada com o objetivo de unir treino sério e ambiente acolhedor, a Muskel Fit
-            oferece equipamentos modernos, professores qualificados e uma comunidade que valoriza a sua evolução.
-        </p>
-        <br>
-        <section class='secao-sub-alt'>
-        <h2 class="titulo-espacado">Por que escolher <span class="destaque">Muskel Fit</span>?</h2>
-        <div class="card-sobre-grupo">
-            <div class="card-sobre">
-                <div class="card-icone"><i class="fas fa-coffee"></i></div>
-                <h3>Cafezinho grátis</h3>
-                <hr class="separador">
-                <p>Todo aluno tem direito a um copinho de café para dar aquele ânimo antes ou depois de treinar. Energia garantida!</p>
-            </div>
-            <div class="card-sobre" onclick="abrirAppTreino()" style="cursor: pointer;">
-                <div class="card-icone"><i class="fas fa-mobile-alt"></i></div>
-                <h3>Seu treino no celular</h3>
-                <hr class="separador">
-                <p>Exercícios montados de acordo com a sua necessidade e enviados em vídeo direto no seu celular, para você não ter nenhuma dúvida de como executá-los.</p><br><p>Clique no card para acessar !</p>
-            </div>
-            <div class="card-sobre">
-                <div class="card-icone"><i class="fa-solid fa-arrows-rotate fa-spin"></i></div>
-                <h3>Aluno de uma, Aluno de todas</h3>
-                <hr class="separador">
-                <p>Se você for matriculado em uma de nossas unidades, podera frequentar quaisquer outras unidades usando a mesma matricula.</p>
-            </div>
-            <div class="card-sobre">
-                <div class="card-icone"><i class="fa-solid fa-star"></i></div>
-                <h3>Aparelhos novos</h3>
-                <hr class="separador">
-                <p>Sempre estamos investindo em equipamentos novos, de alta tecnologia e de máxima qualidade!</p>
-            </div>
-            <div class="card-sobre">
-                <div class="card-icone"><i class="fas fa-handshake"></i></div>
-                <h3>Gympass &amp; Totalpass</h3>
-                <hr class="separador">
-                <p>Parcerias integradas para você treinar quando e como quiser. Aceitamos as maiores plataformas de benefícios corporativos.</p>
-            </div>
-            <div class="card-sobre">
-                <div class="card-icone"><i class="fa-solid fa-clock"></i></div>
-                <h3>Sempre disponível</h3>
-                <hr class="separador">
-                <p>Treine quando quiser. A Muskel Fit fica aberta todos os dias da semana, incluindo feriados, de manhã até de noite. Sem desculpa, sem pausa, sem perder o ritmo.</p>
-            </div>
-        </div>
-        </section>
-    </section>
-    <hr class="separador">
-
-   <!-- ===================== SEÇÃO PLANOS ===================== -->
-    <section id="planos" class="secao">
-        <h2>CONFIRA NOSSOS PLANOS</h2>
-
-        <h3 class="titulo-grupo-planos">Planos Comuns — Para apenas uma pessoa</h3>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-calendar-days"></i> 1 Semana</h3>
-            <p class="preco">R$ 45,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Acesso por apenas 1 semana</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-calendar-days"></i> 2 Semanas</h3>
-            <p class="preco">R$ 55,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Acesso por apenas 2 semanas</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-calendar-days"></i> 3 Semanas</h3>
-            <p class="preco">R$ 65,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Acesso por apenas 3 semanas</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i> Mensal</h3>
-            <p class="preco">R$ 90,00<span>/mês</span></p>
-            <ul>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i> Trimestral</h3>
-            <p class="preco">R$ 85,00<span>/6 meses</span></p>
-            <ul>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i> Semestral</h3>
-            <p class="preco">R$ 80,00<span>/ano</span></p>
-            <ul>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i> Anual</h3>
-            <p class="preco">R$ 75,00<span>/ano</span></p>
-            <ul>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <h3 class="titulo-grupo-planos">Planos Família — Para a sua família treinar junto</h3>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>2 Pessoas</h3>
-            <p class="preco">R$ 150,00<span>/mês<br>(75 por pessoa)</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>3 Pessoas</h3>
-            <p class="preco">R$ 200,00<span>/mês<br>(67 por pessoa)</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>4 Pessoas</h3>
-            <p class="preco">R$ 250,00<span>/mês<br>(62 por pessoa)</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>5 Pessoas</h3>
-            <p class="preco">R$ 300,00<span>/mês<br>(60 por pessoa)</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <h3 class="titulo-grupo-planos">Planos Especiais — Diversos planos extras</h3>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-child"></i> Plano Adolescente</h3>
-            <p class="preco">R$ 75,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Precisa ter até 16 anos</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-person-cane"></i> Plano Idoso</h3>
-            <p class="preco">R$ 75,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Precisa ter mais de 60 anos</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-chalkboard-user"></i> Plano Professor</h3>
-            <p class="preco">R$ 75,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Apenas para professores</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-        <article class="card">
-        <h3><i class="fa-solid fa-user-tie"></i> Plano Funcionário da Prefeitura</h3>
-        <p class="preco">R$ 50,00<span>/mês</span></p>
-        <ul>
-            <li><i class="fa-solid fa-triangle-exclamation"></i> Precisa comprovar vínculo com a prefeitura</li>
-            <li>✔ Acesso à musculação</li>
-            <li>✔ Avaliação física</li>
-        </ul>
-        </article>
-
-        <article class="card">
-            <h3><i class="fa-solid fa-heart-pulse"></i> Plano Convênio Bem-Saúde</h3>
-            <p class="preco">R$ 50,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Exclusivo para beneficiários do convênio</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-                <article class="card">      
-            <h3><i class="fa-solid fa-heart-pulse"></i> Plano Convênio CentralMed</h3>
-            <p class="preco">R$ 50,00<span>/mês</span></p>
-            <ul>
-                <li><i class="fa-solid fa-triangle-exclamation"></i> Exclusivo para beneficiários do convênio</li>
-                <li>✔ Acesso à musculação</li>
-                <li>✔ Avaliação física</li>
-            </ul>
-        </article>
-
-    </section>
-    <hr class="separador">
-
-    <!-- ===================== SEÇÃO HORÁRIOS ===================== -->
-    <section id="horario" class="secao">
-        <h2>NOSSOS HORÁRIOS</h2>
-        <p class="subtitulo-horario">Confira quando a <span class="destaque">Muskel Fit</span> está aberta pra você treinar.</p>
-
-        <!-- ---------- Card do cronômetro ---------- -->
-        <div class="horario-status-card" id="horario-status-card">
-            <div class="horario-cronometro">
-                <i class="fa-regular fa-clock"></i>
-                <span id="cronometro">00:00:00</span>
-            </div>
-            <p id="cronometro-texto">Carregando...</p>
-        </div>
-
-        <!-- ---------- Cards dos dias ---------- -->
-        <div class="cards-horario">
-
-            <div class="card-horario" data-dia="1,2,3,4,5">
-                <div class="horario-icone"><i class="fa-solid fa-dumbbell"></i></div>
-                <h3>Segunda a Sexta</h3>
-                <p class="horario-linha"><i class="fa-regular fa-clock"></i> 05h — 22h</p>
-                <span class="horario-tag aberto">Aberto todo o dia</span>
-            </div>
-
-            <div class="card-horario" data-dia="6">
-                <div class="horario-icone"><i class="fa-solid fa-sun"></i></div>
-                <h3>Sábado</h3>
-                <p class="horario-linha"><i class="fa-regular fa-clock"></i> 06h — 12h</p>
-                <p class="horario-linha"><i class="fa-regular fa-clock"></i> 14h — 18h</p>
-                <span class="horario-tag atencao">Pausa no almoço</span>
-            </div>
-
-            <div class="card-horario" data-dia="0">
-                <div class="horario-icone"><i class="fa-solid fa-mug-hot"></i></div>
-                <h3>Domingo</h3>
-                <p class="horario-linha"><i class="fa-regular fa-clock"></i> 08h — 12h</p>
-                <span class="horario-tag folga">Meio período</span>
-            </div>
-
-        </div>
-    </section>
-    <!-- ===================== RODAPÉ ===================== -->
-    <footer id="contato" class="secao-escura">
-        <div class="footer-conteudo">
-            <!-- Coluna 1: marca + descrição curta -->
-            <div class="footer-coluna">
-                <h3 class="footer-logo">
-                    <span class="spanm">M</span>USKEL <span class="spanfit">FIT</span>
-                </h3>
-                <p class="footer-descricao">
-                    Treine com estrutura completa e acompanhamento profissional
-                    em Cruzeiro – SP.
-                </p>
-
-                <div class="footer-redes">
-                    <a href="https://instagram.com/muskelfitacademia" target="_blank" rel="noopener" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="https://wa.me/5512991859267" target="_blank" rel="noopener" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                </div>
-            </div>
-            <!-- Coluna 2: links rápidos -->
-            <div class="footer-coluna">
-                <h4>Navegação</h4>
-                <ul>
-                    <li><a href="#hero">Matricula e Mensalidade</a></li>
-                    <li><a href="#localizacao">Localização e Contato</a></li>
-                    <li><a href="#sobre">Diferenciais</a></li>
-                    <li><a href="#planos">Nossos Planos</a></li>
-                    <li><a href="#horario">Horários</a></li>
-                    <li><a href="#avaliacao">Avalie-nos</a></li>
-                    <li><a href="privacidade.html">Politica de Privacidade</a></li>
-                    <li><a href="termos.html">Termos de Politica Publica</a></li>
-                </ul>
-            </div>
-            <!-- Coluna 3: contato -->
-            <div class="footer-coluna">
-                <h4>Contato</h4>
-                <ul class="footer-contato">
-                    <li>
+    <!-- PAINEL ENGENHEIRO PASSOS (PLACEHOLDERS) -->
+    <div class="mf-aba-painel" data-aba-painel="engenheiro-passos">
+        <div class="mapa-texto">
+            <h2>Onde nós estamos</h2>
+            <ul class="info-localizacao">
+                <!-- [PREENCHER: Endereço Engenheiro Passos] -->
+                <li>
+                    <a href="#" target="_blank" rel="noopener" class="bloco-info">
                         <i class="fa-solid fa-location-dot"></i>
-                        R. Cap. Avelino Bastos, 800 – Centro
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-phone"></i>
-                        (12) 99185-9267
-                    </li>
-                    <li>
-                        <i class="fa-regular fa-clock"></i>
-                        Seg a Sex: 5h–22h · Sáb 7h as 12h/14h as 18h · Dom 8h as 13h
-                    </li>
-                </ul>
-            </div>
+                        <div>
+                            <strong>Endereço</strong>
+                            <span>[PREENCHER: Rua, número, ponto de referência — Engenheiro Passos (Resende - RJ)]</span>
+                        </div>
+                    </a>
+                </li>
+                <!-- [PREENCHER: Instagram Engenheiro Passos] -->
+                <li>
+                    <a href="#" target="_blank" rel="noopener" class="bloco-info bloco-instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                        <div>
+                            <strong>Instagram</strong>
+                            <span>[PREENCHER: @instagram_engenheiro_passos]</span>
+                        </div>
+                    </a>
+                </li>
+                <!-- [PREENCHER: WhatsApp Engenheiro Passos] -->
+                <li>
+                    <a href="#" target="_blank" rel="noopener" class="bloco-info bloco-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <span>[PREENCHER: (24) 00000-0000]</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
         </div>
-        <!-- Faixa inferior: copyright -->
-        <div class="footer-base">
-            <p>&copy; 2026 Muskel Fit — Todos os direitos reservados</p>
-            <p>CNPJ 50.425.896/0001-29</p>
-            <p>Prof°esp. Wagner - CREF: 176089-G/SP</p>
-            <p class="footer-creditos">
-                Desenvolvido por <a href="https://github.com/MisterIgorGarcia/Site-muskel-Fit" target="_blank" rel="noopener">Igor Desing</a>
-            </p>
+        <div class="mapa-container">
+            <!-- [PREENCHER: Cole aqui o embed do Google Maps de Engenheiro Passos (Resende - RJ)] -->
+            <iframe src="https://www.google.com/maps?q=Engenheiro+Passos,+Resende+-+RJ&output=embed"
+                    style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
-    </footer>
-    <!-- Botão flutuante: voltar ao topo -->
-    <button id="btn-topo" aria-label="Voltar ao topo">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
+    </div>
+</section>
 
-    <!-- Botão flutuante: avaliar no Google -->
+<!-- ===================== AVALIAÇÃO NO GOOGLE ===================== -->
+<section id="avaliacao" class="secao secao-avaliacao">
+    <h2>Você treina com a gente?</h2>
+    <p class="avaliacao-subtitulo">
+        Sua opinião ajuda outras pessoas a encontrarem a <span class="destaque">Muskel Fit</span>.
+    </p>
     <a href="https://search.google.com/local/writereview?placeid=ChIJnyx1YOb1nQAR8_3UdONwtqo"
-       target="_blank" rel="noopener"
-       class="btn-avaliar-flutuante"
-       aria-label="Avaliar a Muskel Fit no Google">
+    target="_blank" rel="noopener"
+    class="btn-avaliar"
+    aria-label="Avaliar a Muskel Fit no Google">
         <span class="estrelas" aria-hidden="true">
             <i class="fa-solid fa-star"></i>
             <i class="fa-solid fa-star"></i>
@@ -511,9 +206,370 @@
             <i class="fa-solid fa-star"></i>
             <i class="fa-solid fa-star"></i>
         </span>
-        <span>Avalie a Muskel Fit</span>
+        <span class="btn-avaliar-texto">Avalie já a <strong>MUSKEL FIT</strong></span>
+        <i class="fa-solid fa-arrow-up-right-from-square btn-avaliar-seta" aria-hidden="true"></i>
     </a>
+</section>
+<hr class="separador">
 
-    <script type="module" src="main.js"></script> <!--chama a MAIN do Java Script externalizado, e precisa do module pra o main poder ler import/export-->
+<!-- ===================== SEÇÃO SOBRE ===================== -->
+<section id="sobre" class="secao">
+    <h1>Sobre a <span class="destaque">Muskel Fit</span></h1>
+    <p>
+        Fundada com o objetivo de unir treino sério e ambiente acolhedor, a Muskel Fit
+        oferece equipamentos modernos, professores qualificados e uma comunidade que valoriza a sua evolução.
+    </p>
+    <br>
+    <section class='secao-sub-alt'>
+    <h2 class="titulo-espacado">Por que escolher <span class="destaque">Muskel Fit</span>?</h2>
+    <div class="card-sobre-grupo">
+        <div class="card-sobre">
+            <div class="card-icone"><i class="fas fa-coffee"></i></div>
+            <h3>Cafezinho grátis</h3>
+            <hr class="separador">
+            <p>Todo aluno tem direito a um copinho de café para dar aquele ânimo antes ou depois de treinar. Energia garantida!</p>
+        </div>
+        <div class="card-sobre" onclick="abrirAppTreino()" style="cursor: pointer;">
+            <div class="card-icone"><i class="fas fa-mobile-alt"></i></div>
+            <h3>Seu treino no celular</h3>
+            <hr class="separador">
+            <p>Exercícios montados de acordo com a sua necessidade e enviados em vídeo direto no seu celular, para você não ter nenhuma dúvida de como executá-los.</p><br><p>Clique no card para acessar !</p>
+        </div>
+        <div class="card-sobre">
+            <div class="card-icone"><i class="fa-solid fa-arrows-rotate fa-spin"></i></div>
+            <h3>Aluno de uma, Aluno de todas</h3>
+            <hr class="separador">
+            <p>Se você for matriculado em uma de nossas unidades, podera frequentar quaisquer outras unidades usando a mesma matricula.</p>
+        </div>
+        <div class="card-sobre">
+            <div class="card-icone"><i class="fa-solid fa-star"></i></div>
+            <h3>Aparelhos novos</h3>
+            <hr class="separador">
+            <p>Sempre estamos investindo em equipamentos novos, de alta tecnologia e de máxima qualidade!</p>
+        </div>
+        <div class="card-sobre">
+            <div class="card-icone"><i class="fas fa-handshake"></i></div>
+            <h3>Gympass &amp; Totalpass</h3>
+            <hr class="separador">
+            <p>Parcerias integradas para você treinar quando e como quiser. Aceitamos as maiores plataformas de benefícios corporativos.</p>
+        </div>
+        <div class="card-sobre">
+            <div class="card-icone"><i class="fa-solid fa-clock"></i></div>
+            <h3>Sempre disponível</h3>
+            <hr class="separador">
+            <p>Treine quando quiser. A Muskel Fit fica aberta todos os dias da semana, incluindo feriados, de manhã até de noite. Sem desculpa, sem pausa, sem perder o ritmo.</p>
+        </div>
+    </div>
+    </section>
+</section>
+<hr class="separador">
+
+<!-- ===================== SEÇÃO PLANOS ===================== -->
+<section id="planos" class="secao">
+    <h2>CONFIRA NOSSOS PLANOS</h2>
+
+    <h3 class="titulo-grupo-planos">Planos Comuns — Para apenas uma pessoa</h3>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-calendar-days"></i> 1 Semana</h3>
+        <p class="preco">R$ 45,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Acesso por apenas 1 semana</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-calendar-days"></i> 2 Semanas</h3>
+        <p class="preco">R$ 55,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Acesso por apenas 2 semanas</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-calendar-days"></i> 3 Semanas</h3>
+        <p class="preco">R$ 65,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Acesso por apenas 3 semanas</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i> Mensal</h3>
+        <p class="preco">R$ 90,00<span>/mês</span></p>
+        <ul>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i> Trimestral</h3>
+        <p class="preco">R$ 85,00<span>/6 meses</span></p>
+        <ul>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i> Semestral</h3>
+        <p class="preco">R$ 80,00<span>/ano</span></p>
+        <ul>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i> Anual</h3>
+        <p class="preco">R$ 75,00<span>/ano</span></p>
+        <ul>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <h3 class="titulo-grupo-planos">Planos Família — Para a sua família treinar junto</h3>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>2 Pessoas</h3>
+        <p class="preco">R$ 150,00<span>/mês<br>(75 por pessoa)</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>3 Pessoas</h3>
+        <p class="preco">R$ 200,00<span>/mês<br>(67 por pessoa)</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>4 Pessoas</h3>
+        <p class="preco">R$ 250,00<span>/mês<br>(62 por pessoa)</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><i class="fa-solid fa-user"></i><br>5 Pessoas</h3>
+        <p class="preco">R$ 300,00<span>/mês<br>(60 por pessoa)</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> O pagamento precisa ser feito de uma vez só por mês</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <h3 class="titulo-grupo-planos">Planos Especiais — Diversos planos extras</h3>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-child"></i> Plano Adolescente</h3>
+        <p class="preco">R$ 75,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Precisa ter até 16 anos</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-person-cane"></i> Plano Idoso</h3>
+        <p class="preco">R$ 75,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Precisa ter mais de 60 anos</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-chalkboard-user"></i> Plano Professor</h3>
+        <p class="preco">R$ 75,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Apenas para professores</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">
+    <h3><i class="fa-solid fa-user-tie"></i> Plano Funcionário da Prefeitura</h3>
+    <p class="preco">R$ 50,00<span>/mês</span></p>
+    <ul>
+        <li><i class="fa-solid fa-triangle-exclamation"></i> Precisa comprovar vínculo com a prefeitura</li>
+        <li>✔ Acesso à musculação</li>
+        <li>✔ Avaliação física</li>
+    </ul>
+    </article>
+
+    <article class="card">
+        <h3><i class="fa-solid fa-heart-pulse"></i> Plano Convênio Bem-Saúde</h3>
+        <p class="preco">R$ 50,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Exclusivo para beneficiários do convênio</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+
+    <article class="card">      
+        <h3><i class="fa-solid fa-heart-pulse"></i> Plano Convênio CentralMed</h3>
+        <p class="preco">R$ 50,00<span>/mês</span></p>
+        <ul>
+            <li><i class="fa-solid fa-triangle-exclamation"></i> Exclusivo para beneficiários do convênio</li>
+            <li>✔ Acesso à musculação</li>
+            <li>✔ Avaliação física</li>
+        </ul>
+    </article>
+</section>
+<hr class="separador">
+
+<!-- ===================== SEÇÃO HORÁRIOS ===================== -->
+<section id="horario" class="secao">
+    <h2>NOSSOS HORÁRIOS</h2>
+    <p class="subtitulo-horario">Confira quando a <span class="destaque">Muskel Fit</span> está aberta pra você treinar.</p>
+
+    <!-- ---------- Card do cronômetro ---------- -->
+    <div class="horario-status-card" id="horario-status-card">
+        <div class="horario-cronometro">
+            <i class="fa-regular fa-clock"></i>
+            <span id="cronometro">00:00:00</span>
+        </div>
+        <p id="cronometro-texto">Carregando...</p>
+    </div>
+
+    <!-- ---------- Cards dos dias ---------- -->
+    <div class="cards-horario">
+
+        <div class="card-horario" data-dia="1,2,3,4,5">
+            <div class="horario-icone"><i class="fa-solid fa-dumbbell"></i></div>
+            <h3>Segunda a Sexta</h3>
+            <p class="horario-linha"><i class="fa-regular fa-clock"></i> 05h — 22h</p>
+            <span class="horario-tag aberto">Aberto todo o dia</span>
+        </div>
+
+        <div class="card-horario" data-dia="6">
+            <div class="horario-icone"><i class="fa-solid fa-sun"></i></div>
+            <h3>Sábado</h3>
+            <p class="horario-linha"><i class="fa-regular fa-clock"></i> 06h — 12h</p>
+            <p class="horario-linha"><i class="fa-regular fa-clock"></i> 14h — 18h</p>
+            <span class="horario-tag atencao">Pausa no almoço</span>
+        </div>
+
+        <div class="card-horario" data-dia="0">
+            <div class="horario-icone"><i class="fa-solid fa-mug-hot"></i></div>
+            <h3>Domingo</h3>
+            <p class="horario-linha"><i class="fa-regular fa-clock"></i> 08h — 12h</p>
+            <span class="horario-tag folga">Meio período</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer id="contato" class="secao-escura">
+    <div class="footer-conteudo">
+        <!-- Coluna 1: marca + descrição curta -->
+        <div class="footer-coluna">
+            <h3 class="footer-logo">
+                <span class="spanm">M</span>USKEL <span class="spanfit">FIT</span>
+            </h3>
+            <p class="footer-descricao">
+                Treine com estrutura completa e acompanhamento profissional
+                em Cruzeiro – SP.
+            </p>
+
+            <div class="footer-redes">
+                <a href="https://instagram.com/muskelfitacademia" target="_blank" rel="noopener" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/5512991859267" target="_blank" rel="noopener" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+        <!-- Coluna 2: links rápidos -->
+        <div class="footer-coluna">
+            <h4>Navegação</h4>
+            <ul>
+                <li><a href="#hero">Matricula e Mensalidade</a></li>
+                <li><a href="#localizacao">Localização e Contato</a></li>
+                <li><a href="#sobre">Diferenciais</a></li>
+                <li><a href="#planos">Nossos Planos</a></li>
+                <li><a href="#horario">Horários</a></li>
+                <li><a href="#avaliacao">Avalie-nos</a></li>
+                <li><a href="privacidade.html">Politica de Privacidade</a></li>
+                <li><a href="termos.html">Termos de Politica Publica</a></li>
+            </ul>
+        </div>
+        <!-- Coluna 3: contato -->
+        <div class="footer-coluna">
+            <h4>Contato</h4>
+            <ul class="footer-contato">
+                <li>
+                    <i class="fa-solid fa-location-dot"></i>
+                    R. Cap. Avelino Bastos, 800 – Centro
+                </li>
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    (12) 99185-9267
+                </li>
+                <li>
+                    <i class="fa-regular fa-clock"></i>
+                    Seg a Sex: 5h–22h · Sáb 7h as 12h/14h as 18h · Dom 8h as 13h
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- Faixa inferior: copyright -->
+    <div class="footer-base">
+        <p>&copy; 2026 Muskel Fit — Todos os direitos reservados</p>
+        <p>CNPJ 50.425.896/0001-29</p>
+        <p>Prof°esp. Wagner - CREF: 176089-G/SP</p>
+        <p class="footer-creditos">
+            Desenvolvido por <a href="https://github.com/MisterIgorGarcia/Site-muskel-Fit" target="_blank" rel="noopener">Igor Desing</a>
+        </p>
+    </div>
+</footer>
+
+<!-- Botão flutuante: voltar ao topo -->
+<button id="btn-topo" aria-label="Voltar ao topo">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- Botão flutuante: avaliar no Google -->
+<a href="https://search.google.com/local/writereview?placeid=ChIJnyx1YOb1nQAR8_3UdONwtqo"
+   target="_blank" rel="noopener"
+   class="btn-avaliar-flutuante"
+   aria-label="Avaliar a Muskel Fit no Google">
+    <span class="estrelas" aria-hidden="true">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+    </span>
+    <span>Avalie a Muskel Fit</span>
+</a>
+
+<script type="module" src="main.js"></script>
 </body>
 </html>
