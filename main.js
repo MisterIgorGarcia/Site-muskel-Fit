@@ -1,8 +1,8 @@
-import { iniciarMenu } from './script/menu.js?v=8';
-import { iniciarCronometro } from './script/cronometro.js?v=8';
-import { iniciarOcultarAvaliacao } from './script/ocultar-avaliacao.js?v=8';
-import { iniciarAbasUnidades } from './script/abas-unidades.js?v=8';
-import './script/externos.js?v=8';
+import { iniciarMenu } from './script/menu.js?v=10';
+import { iniciarCronometro } from './script/cronometro.js?v=10';
+import { iniciarOcultarAvaliacao } from './script/ocultar-avaliacao.js?v=10';
+import { iniciarAbasUnidades } from './script/aba-unidades.js?v=10';
+import './script/externos.js?v=10';
 
 function init() {
     iniciarMenu();
