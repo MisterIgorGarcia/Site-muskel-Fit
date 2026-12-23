@@ -21,8 +21,8 @@ export const NOMES_DIAS = [
 // Cards e Horários usados apenas pela BADGE (independentes do cronômetro)
 export const HORARIOS_BADGE = {
     semana: { abre: 5, fecha: 22 },       // Seg–Sex
-    sabado: { manha: [7, 12], tarde: [14, 18] },
-    domingo: { abre: 8, fecha: 13 }
+    sabado: { manha: [6, 12], tarde: [14, 18] },
+    domingo: { abre: 8, fecha: 12 }
 };
 
 // Horário PADRÃO para feriados (6h às 18h)
